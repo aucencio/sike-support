@@ -27,23 +27,28 @@
     <h1>Get SIKE</h1>
     <p>Lists, reminders, and family planning—together.</p>
     <section class="card" aria-label="Choose your app store">
-      <p id="message">Taking you to the right app store. If you aren't redirected, choose your device:</p>
-      <a class="apple" href="https://apps.apple.com/app/sike-i-got-you/id6808802927">Download for iPhone</a>
+      <p id="message">Choose your app store below:</p>
+      <a class="apple" href="https://apps.apple.com/app/sike-i-got-you/id6808802927">Download for iPhone and iPad</a>
       <a class="google" href="https://play.google.com/store/apps/details?id=app.sike.mobile">Get it on Google Play</a>
     </section>
     <p class="small">One family. Plenty to remember.</p>
   </main>
   <script>
     (() => {
+      const stores = {
+        apple: "https://apps.apple.com/app/sike-i-got-you/id6808802927",
+        ios: "https://apps.apple.com/app/sike-i-got-you/id6808802927",
+        google: "https://play.google.com/store/apps/details?id=app.sike.mobile",
+        android: "https://play.google.com/store/apps/details?id=app.sike.mobile"
+      };
+      const selectedStore = new URLSearchParams(location.search).get("store")?.toLowerCase();
+      const explicitTarget = stores[selectedStore];
       const ua = navigator.userAgent || "";
-      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       const isAndroid = /Android/i.test(ua);
-      const forced = new URLSearchParams(location.search).get("store");
-      const target = forced === "ios" || isIOS
-        ? "https://apps.apple.com/app/sike-i-got-you/id6808802927"
-        : forced === "android" || isAndroid
-          ? "https://play.google.com/store/apps/details?id=app.sike.mobile"
-          : null;
+      const target = explicitTarget || (isIOS ? stores.apple : isAndroid ? stores.google : null);
+
       if (target) {
         document.getElementById("message").textContent = "Opening your app store…";
         window.location.replace(target);
